@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import JsonWebToken from "jsonwebtoken";
-import estudiantesModel from "../models/estudiantes.js";
+import maestrosModel from "../models/maestros.js";
 import { config } from "../../config.js";
 
 const loginMaestro = {};
@@ -9,7 +9,7 @@ loginMaestro.login = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        const userFound = await estudiantesModel.findOne({ email });
+        const userFound = await maestrosModel.findOne({ email });
 
         if (!userFound) {
             return res.status(400).json({ message: "Usuario no encontrado" });
@@ -40,7 +40,7 @@ loginMaestro.login = async (req, res) => {
             { expiresIn: "30d" },
         );
 
-        res.cookie("authCookie", token)
+        res.cookies("authCookie", token)
         return res.status(200).json({ message: "Login Exitoso" })
 
 

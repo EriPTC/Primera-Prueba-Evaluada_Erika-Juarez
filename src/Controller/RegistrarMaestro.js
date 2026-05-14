@@ -51,7 +51,7 @@ registrarMaestro.registrar = async (req, res) => {
 
         )
 
-        res.cookie("VerificationToken", tokenCode, { maxAge: 15 * 60 * 1000 })
+        res.cookies("verificationToken", tokenCode, { maxAge: 15 * 60 * 1000 })
 
 
         const transporter = nodemailer.createTransport({
@@ -134,7 +134,7 @@ registrarMaestro.verificarCodigo = async (req, res) => {
         maestros.isVerified = true
         await maestros.save()
 
-        res.clearCookie("verificationToken")
+        res.clearCookies("verificationToken")
 
         return res.status(200).json({ message: "Maestro registrado" })
 

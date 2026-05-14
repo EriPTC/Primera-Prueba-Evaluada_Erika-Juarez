@@ -7,7 +7,7 @@ router.route("/")
 .get(estudianteController.getEstudiante)
 
 
-router.route
+router.route("/:id")
 .put(estudianteController.updateEstudiante)
 .delete(estudianteController.deleteEstudiante)
 

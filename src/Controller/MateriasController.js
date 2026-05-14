@@ -26,8 +26,8 @@ MateriasController.insertEspecialidades = async (req, res) => {
             isAvailable,
         } = req.body
 
-        nombreMateria = nombreMateria?.trim
-        maestro_id = maestro_id?.trim
+        nombreMateria = nombreMateria?.trim()
+        maestro_id = maestro_id?.trim()
 
         if (!nombreMateria || !isAvailable || !maestro_id) {
             return res.status(400).json({ message: "Campos requeridos" })
@@ -62,8 +62,8 @@ MateriasController.UpdateMateria = async (req, res) => {
             isAvailable,
         } = req.body
 
-        nombreMateria = nombreMateria?.trim
-        maestro_id = maestro_id?.trim
+        nombreMateria = nombreMateria?.trim()
+        maestro_id = maestro_id?.trim()
 
         if (!nombreMateria || !isAvailable || !maestro_id) {
             return res.status(400).json({ message: "Campos requeridos" })

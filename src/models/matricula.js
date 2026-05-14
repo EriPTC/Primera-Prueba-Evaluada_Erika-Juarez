@@ -8,9 +8,9 @@ numeroReferencia,
 */
 
 
-import { schema, model } from "mongoose"
+import { Schema, model } from "mongoose"
 
-const MatriculaSchema = new schema(
+const MatriculaSchema = new Schema(
     {
         estudiante_id: { type: String },
         monto: { type: String },

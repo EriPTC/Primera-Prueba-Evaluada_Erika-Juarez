@@ -4,9 +4,9 @@ isAvailable,
 */
 
 
-import { schema, model } from "mongoose"
+import { Schema, model } from "mongoose"
 
-const especialidadSchema = new schema(
+const especialidadSchema = new Schema(
     {
         nombreEspecialidad: { type: String },
         isAvailable: { type: Boolean },

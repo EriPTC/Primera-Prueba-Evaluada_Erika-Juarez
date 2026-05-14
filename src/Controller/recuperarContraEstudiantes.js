@@ -24,7 +24,7 @@ recuperarContraEstudiante.recuperarContra=async (req, res) => {
             {email, code, userype: "Estudiante", verified:false},
             config.JWT.SECRET,
             {expiresIn: "15m"},
-            res.cookie("recoveryCookie", token, {maxAge: 15*60*1000})
+            res.cookies("recoveryCookie", token, {maxAge: 15*60*1000})
         )
 
         const transporter = nodemailer.createTransport({
@@ -63,7 +63,7 @@ recuperarContraEstudiante.verificarCodigo = async (req, res)=>{
     try {
 
         const {codeRequest} =req.body
-        const token = req.cookie.recoveryCookie
+        const token = req.cookies.recoveryCookie
         const decoded = JsonWebToken.verify(token, config.JWT.SECRET)
 
         if (decoded.code !==codeRequest){
@@ -72,9 +72,9 @@ recuperarContraEstudiante.verificarCodigo = async (req, res)=>{
 
         const newToken = JsonWebToken.sign(
             {email:decoded.email, userType:"Estudiante", verified: true},
-            configDotenv.JWT.SECRET,
+            config.JWT.SECRET,
             {expiresIn: "15m"},
-            res.cookie("recoveryCookie", newToken,{maxAge: 15*60*1000})
+            res.cookies("recoveryCookie", newToken,{maxAge: 15*60*1000})
         )
         return res.status(200).json({message: "Codigo verificado"}) 
         
@@ -108,7 +108,7 @@ recuperarContraEstudiante.NewPassword = async (req, res) => {
         {password:passwordHash},
         {new: true}
     )
-    res.cookie("recoveryCookie")
+    res.cookies("recoveryCookie")
     return res.status(200).json({message: "Contraseña Actualizada"}) 
         
     } catch(error){

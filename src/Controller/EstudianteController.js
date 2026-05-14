@@ -56,12 +56,12 @@ estudianteController.updateEstudiante = async (req, res) => {
 
         } = req.body
 
-        nombre = nombre?.trim
-        apellido = apellido?.trim
-        email = email?.trim
-        carnet = carnet?.trim
-        telefono = telefono?.trim
-        especialidad_id = especialidad_id?.trim
+        nombre = nombre?.trim()
+        apellido = apellido?.trim()
+        email = email?.trim()
+        carnet = carnet?.trim()
+        telefono = telefono?.trim()
+        especialidad_id = especialidad_id?.trim()
 
         if (!nombre || !apellido || !email || !password || !fechaNacimiento || !especialidad_id || !carnet || !telefono) {
             return res.status(400).json({ message: "Campos requeridos" })
@@ -77,10 +77,6 @@ estudianteController.updateEstudiante = async (req, res) => {
 
         if (fechaNacimiento > new Date() || fechaNacimiento < new Date("2000-01-01")) {
             return res.status(400).json({ message: "Fecha de nacimiento Invalida" })
-        }
-
-        if (Number(carnet) = 8) {
-            return res.status(400).json({ message: "Carnet invalido" })
         }
 
         if (!email || !email.includes("@")) {

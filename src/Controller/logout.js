@@ -2,7 +2,7 @@ const logoutController = {}
 
 logoutController.logout = (req, res) => {
     try{
-        res.clearCookie("authCookie")
+        res.clearCookies("authCookie")
         return res.status(200).json({message: "Sesion Cerrada con exito"})
 
     }catch(error){

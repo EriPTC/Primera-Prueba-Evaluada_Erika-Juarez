@@ -7,7 +7,7 @@ router.route("/")
 .get(maestroController.getMaestro)
 
 
-router.route
+router.route("/:id")
 .put(maestroController.updateMaestro)
 .delete(maestroController.deleteMaestros)
 

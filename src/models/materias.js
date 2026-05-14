@@ -4,9 +4,9 @@ maestro_id,
 isAvailable,
 */
 
-import { schema, model } from "mongoose"
+import { Schema, model } from "mongoose"
 
-const materiaSchema = new schema(
+const materiaSchema = new Schema(
     {
         nombreMateria: { type: String },
         maestro_id: { type: String },

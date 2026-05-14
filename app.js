@@ -5,18 +5,18 @@ import cors from "cors";
 import limiter from "./src/middlewares/limiter.js"
 
 //Rutas
-import recuperarContraEstudiante from "../Controller/recuperarContraEstudiante.js";
-import recuperarContraMaestro from "../Controller/RecuperarContraMaestros.js";
-import especialidadesController from "../Controller/EspecialidadesController.js";
-import estudianteController from "../Controller/EstudianteController.js";
-import LoginEstudiante from "../Controller/LoginEstudiante.js";
-import loginMaestro from "../Controller/LoginMaestros.js";
-import logoutController from "../Controller/logout.js";
-import maestroController from "../Controller/maestroContoller.js";
-import MateriasController from "../Controller/MateriasController.js";
-import matriculaController from "../Controller/MatriculaController.js";
-import registrarEstudiante from "../Controller/RegistrarEstudiante.js";
-import registrarMaestro from "../Controller/RegistrarMaestro.js";
+import recuperarContraEstudiante from "./src/routes/ContraEstudiantes.js";
+import recuperarContraMaestro from "./src/routes/ContraMaestros.js";
+import especialidadesController from "./src/routes/Especialidades.js";
+import estudianteController from "./src/routes/Estudiantes.js";
+import LoginEstudiante from "./src/routes/LoginEstudiantes.js";
+import loginMaestro from "./src/routes/LoginMaestros.js";
+import logoutController from "./src/routes/logout.js";
+import maestroController from "./src/routes/Maestros.js";
+import MateriasController from "./src/routes/Materias.js";
+import matriculaController from "./src/routes/Matricula.js";
+import registrarEstudiante from "./src/routes/RegistararEstudiantes.js";
+import registrarMaestro from "./src/routes/RegistrarMaestros.js";
 
 
 const app = express ();

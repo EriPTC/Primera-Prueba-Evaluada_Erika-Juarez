@@ -42,7 +42,7 @@ LoginEstudiante.login = async (req, res) => {
             {expiresIn: "30d"}
         )
 
-        res.cookie("authCookie", token)
+        res.cookies("authCookie", token)
         return res.status(200).json({ message: "Login Exitoso" })
 
 

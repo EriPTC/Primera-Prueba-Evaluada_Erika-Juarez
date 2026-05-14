@@ -11,9 +11,9 @@ loginAttemps,
 timeOut,
 */
 
-import { schema, model } from "mongoose"
+import { Schema, model } from "mongoose"
 
-const maestrosSchema = new schema(
+const maestrosSchema = new Schema(
     {
         nombre :{type: String},
         apellido:{type: String},

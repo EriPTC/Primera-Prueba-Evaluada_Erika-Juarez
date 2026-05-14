@@ -13,9 +13,9 @@ timeout,
 */
 
 
-import { schema, model } from "mongoose"
+import { Schema, model } from "mongoose"
 
-const estudianteSchema = new schema(
+const estudianteSchema = new Schema(
     {
         nombre: { type: String },
         apellido: { type: String },

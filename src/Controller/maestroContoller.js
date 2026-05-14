@@ -55,9 +55,9 @@ maestroController.updateMaestro = async (req, res) => {
 
         } = req.body
 
-        nombre = nombre?.trim
-        apellido = apellido?.trim
-        email = email?.trim
+        nombre = nombre?.trim()
+        apellido = apellido?.trim()
+        email = email?.trim()
 
 
         if (!nombre || !apellido || !email || !password || !fechaContrato || !telefono) {

@@ -25,7 +25,7 @@ especialidadesController.insertEspecialidades = async (req, res) => {
             isAvailable
         } = req.body
 
-        nombreEspecialidad=nombreEspecialidad?.trim
+        nombreEspecialidad=nombreEspecialidad?.trim()
 
         if (!nombreEspecialidad || !isAvailable){
             return res.status(400).json({message: "Campos requeridos"})
@@ -57,7 +57,7 @@ especialidadesController.updateEspecialidad = async (req, res) => {
             isAvailable
         } = req.body
 
-        nombreEspecialidad=nombreEspecialidad?.trim
+        nombreEspecialidad=nombreEspecialidad?.trim()
 
         if (!nombreEspecialidad || !isAvailable){
             return res.status(400).json({message: "Campos requeridos"})

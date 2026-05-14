@@ -29,7 +29,7 @@ matriculaController.insertMatricula = async (req, res) => {
             numeroReferencia,
         } = req.body
 
-        numeroReferencia = numeroReferencia?.trim
+        numeroReferencia = numeroReferencia?.trim()
 
         if (!estudiante_id || !monto || !diaPago || !metodo || !status) {
             return res.status(400).json({ message: "Campos requeridos" })
@@ -69,7 +69,7 @@ matriculaController.updateMatricula = async (req, res) => {
             numeroReferencia,
         } = req.body
 
-        numeroReferencia = numeroReferencia?.trim
+        numeroReferencia = numeroReferencia?.trim()
 
         if (!estudiante_id || !monto || !diaPago || !metodo || !status) {
             return res.status(400).json({ message: "Campos requeridos" })
