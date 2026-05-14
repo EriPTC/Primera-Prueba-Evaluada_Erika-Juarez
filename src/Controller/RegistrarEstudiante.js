@@ -67,8 +67,8 @@ registrarEstudiante.registrar = async (req, res) => {
         const mailOption = {
             from: config.email.USER_EMAIL,
             to: email,
-            subject: "Recuperar Contraseña",
-            Text: "Utiliza este codigo: " + code + "para recuperar tu contraseña. Expira en 15 minutos"
+            subject:"Verificar Correo",
+            Text: "Utiliza este codigo: " + verificationCode + "para verificar su correo. Expira en 15 minutos"
         }
 
         transporter.sendMail(mailOption, (error, info) => {
@@ -91,7 +91,8 @@ registrarEstudiante.registrar = async (req, res) => {
 
 
 registrarEstudiante.verificarCodigo = async (req, res) => {
-    const { verificationCodeRequest } = req.body
+    try {
+         const { verificationCodeRequest } = req.body
     const token = req.cookies.verificationToken
     console.log(token)
     const decoded = JsonWebToken.verify(token, config.JWT.SECRET)
@@ -99,7 +100,7 @@ registrarEstudiante.verificarCodigo = async (req, res) => {
     const {
         nombre,
         apellido,
-        password: passwordHash,
+        password,
         verificationCode: storedCode,
         email,
         fechaNacimiento,
@@ -115,4 +116,37 @@ registrarEstudiante.verificarCodigo = async (req, res) => {
         return res.status(404).json({message: "Codigo Invalido"}) 
     }
 
-}
+     const newEstudiante = new estudiantesModel( {
+        nombre,
+        apellido,
+        password: passwordHash,
+        email,
+        fechaNacimiento,
+        especialidad_id,
+        carnet,
+        telefono,
+        isVerified,
+        loginAttemps,
+        timeout,
+    } )
+
+    await newEstudiante.save()
+
+    const estudiantes = await estudiantesModel.findOne({email})
+
+    estudiantes.isVerified= true
+    await estudiantes.save()
+
+    res.clearCookie("verificationToken")
+
+    return res.status(200).json({message: "Estudiante registrado"})
+
+        
+    } catch (error) {
+        console.log("Error " + error)
+        return res.status(500).json
+            ({ message: "Internal Server Error" })
+    }
+   }
+
+   export default registrarEstudiante

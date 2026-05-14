@@ -63,7 +63,7 @@ estudianteController.updateEstudiante = async (req, res) => {
         telefono = telefono?.trim
         especialidad_id = especialidad_id?.trim
 
-        if (!nombre || !apellido || !correo || !contraseña || !fechaNacimiento || !especialidad_id || !carnet || !telefono) {
+        if (!nombre || !apellido || !email || !password || !fechaNacimiento || !especialidad_id || !carnet || !telefono) {
             return res.status(400).json({ message: "Campos requeridos" })
         }
 

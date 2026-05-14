@@ -1,27 +1,27 @@
 import JsonWebToken from "jsonwebtoken";
 import {config} from "../../config.js"
 import bcrypt from "bcryptjs";
-import estudiantesModel from "../models/estudiantes.js";
+import maestroModal from "../models/maestros.js";
 import crypto from "crypto"
 import nodemailer from "nodemailer"
 
 
-const recuperarContraseñaEstudiante = {}
+const recuperarContraMaestro = {}
 
-recuperarContraseñaEstudiante.recuperarContraseña=async (req, res) => {
+recuperarContraMaestro.recuperarContra=async (req, res) => {
     try {
 
         const {email} = req.body
-        const userFound = await estudiantesModel.findOne({email})
+        const userFound = await maestroModal.findOne({email})
         
         if (!userFound) {
-            return res.status(404).json({message: "Estudiante no encontrado"})            
+            return res.status(404).json({message: "Maestro no encontrado"})            
         }
 
         const code = crypto.randomBytes(4)
 
         const token = JsonWebToken.sign(
-            {email, code, userype: "Estudiante", verified:false},
+            {email, code, userype: "Maestro", verified:false},
             config.JWT.SECRET,
             {expiresIn: "15m"},
             res.cookie("recoveryCookie", token, {maxAge: 15*60*1000})
@@ -59,7 +59,7 @@ recuperarContraseñaEstudiante.recuperarContraseña=async (req, res) => {
 }
 
 
-recuperarContraseñaEstudiante.verificarCodigo = async (req, res)=>{
+recuperarContraMaestro.verificarCodigo = async (req, res)=>{
     try {
 
         const {codeRequest} =req.body
@@ -71,7 +71,7 @@ recuperarContraseñaEstudiante.verificarCodigo = async (req, res)=>{
         }
 
         const newToken = JsonWebToken.sign(
-            {email:decoded.email, userType:"Estudiante", verified: true},
+            {email:decoded.email, userType:"Maestro", verified: true},
             configDotenv.JWT.SECRET,
             {expiresIn: "15m"},
             res.cookie("recoveryCookie", newToken,{maxAge: 15*60*1000})
@@ -86,7 +86,7 @@ recuperarContraseñaEstudiante.verificarCodigo = async (req, res)=>{
 }
 
 
-recuperarContraseñaEstudiante.NewPassword = async (req, res) => {
+recuperarContraMaestro.NewPassword = async (req, res) => {
     try {
         const {NewPassword, confirmNewPassword}= req.body
 
@@ -103,7 +103,7 @@ recuperarContraseñaEstudiante.NewPassword = async (req, res) => {
     }
 
     const passwordHash = await bcrypt.hash(NewPassword,10)
-    await estudiantesModel.findOneAndUpdate(
+    await maestroModal.findOneAndUpdate(
         {email:decoded.email},
         {password:passwordHash},
         {new: true}
@@ -117,3 +117,5 @@ recuperarContraseñaEstudiante.NewPassword = async (req, res) => {
         ({message: "Internal Server Error"})
     }
 }
+
+export default recuperarContraMaestro

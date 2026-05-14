@@ -2,7 +2,7 @@ import especialidadesModel from "../models/especialidades.js";
 
 const especialidadesController = {}
 
-especialidadesController.getEspecialidaes = async (req, res) => {
+especialidadesController.getEspecialidades = async (req, res) => {
     try {
 
         const especialidades = await especialidadesModel.find()
