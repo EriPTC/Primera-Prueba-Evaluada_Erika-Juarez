@@ -1,5 +1,5 @@
 import mongoose, { connection } from "mongoose";
-import { config } from "./config";
+import { config } from "./config.js";
 
 mongoose.connectI(config.db.URI)
 

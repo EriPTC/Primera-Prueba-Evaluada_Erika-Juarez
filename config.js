@@ -1,8 +1,8 @@
 import dotenv from "dotenv";
 
-dotenv.config();
+dotenv.config()
 
-export const config {
+export const config  = {
     db: {URI: process.env.DB_URI },
 
     JWT: {SECRET: process.env.JWT_SECRET_KEY},
